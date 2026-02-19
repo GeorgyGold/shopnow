@@ -7,6 +7,8 @@ services:
       - redis
     ports:
       - "8000:8000"
+    networks:
+      - shopnow-net
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
       interval: 10s
@@ -19,15 +21,19 @@ services:
       POSTGRES_USER: shopnow
       POSTGRES_PASSWORD: shopnow
       POSTGRES_DB: shopnow
-    ports:
-      - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - shopnow-net
 
   redis:
     image: redis:7-alpine
-    ports:
-      - "6379:6379"
+    networks:
+      - shopnow-net
 
 volumes:
   pgdata:
+
+networks:
+  shopnow-net:
+    driver: bridge
